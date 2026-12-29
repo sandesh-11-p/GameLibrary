@@ -39,7 +39,7 @@ public abstract class Player : IReportable
         if (!double.IsFinite(hours) || hours < 0 || score < 0)
             throw new ArgumentException("Hours and score cannot be negative.");
         HoursPlayed += hours;
-        HighScore = Math.Max(HighScore, score); // keep the best score only
+        HighScore = Math.Max(HighScore, score);// keep the best score only
         _sessions.Add(new GameSession(DateTime.Now, hours, score));
     }
     // Polymorphism: each child class gives its own answer.
