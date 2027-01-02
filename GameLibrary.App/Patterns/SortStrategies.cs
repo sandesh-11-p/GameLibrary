@@ -6,13 +6,13 @@ public interface ISortStrategy
     string Name { get; }
     List<Player> Sort(IEnumerable<Player> players, Comparison<Player> compare);
 }
-// Manual algorithm. 
+// Manual algorithm. Worst case O(n^2).
 public class BubbleSortStrategy : ISortStrategy
 {
     public string Name => "Bubble sort (manual)";
     public List<Player> Sort(IEnumerable<Player> players, Comparison<Player> compare)
     {
-        var list = players.ToList(); 
+        var list = players.ToList(); // copy, so the original order is unchanged
         for (int pass = 0; pass < list.Count - 1; pass++)
         {
             bool swapped = false;
@@ -24,8 +24,19 @@ public class BubbleSortStrategy : ISortStrategy
                     swapped = true;
                 }
             }
-            if (!swapped) break; 
+            if (!swapped) break; // already sorted, stop early
         }
+        return list;
+    }
+}
+// Built-in sort, used for comparison.
+public class BuiltInSortStrategy : ISortStrategy
+{
+    public string Name => "List.Sort (built-in)";
+    public List<Player> Sort(IEnumerable<Player> players, Comparison<Player> compare)
+    {
+        var list = players.ToList();
+        list.Sort(compare);
         return list;
     }
 }
